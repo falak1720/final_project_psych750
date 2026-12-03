@@ -75,7 +75,7 @@ These data contain `{python} f"{obs:,}"` observations and `{python} cols` column
 #| tbl-summary: "Random sample of 3 observations from the Seattle pets dataset."
 
 # Review a sample of the data
-df.sample(3)
+display(Markdown(df.sample(3).to_markdown(index = False)))
 ```
 
 A common pattern when working with data in Python, a Quarto document, or a Jupyter notebook is to create a "data dictionary" that describes the variables in the dataset. This dictionary is useful for understanding the data and for documentation purposes. Here the code creates that dictionary and then uses Pandas to render a table that operates as a data dictionary for readers.
@@ -92,7 +92,7 @@ data_dict = {
     'Unique license number', 'Name of the pet', 'Species of the pet', 'Primary breed of the pet']}
 
 # Use display(Markdown()) to render the table in the output
-display(Markdown(pd.DataFrame(data_dict).to_markdown()))
+display(Markdown(pd.DataFrame(data_dict).to_markdown(index = False)))
 ```
 
 To create @tbl-data-dictionary, we use the `pd.DataFrame()` function to create a DataFrame from the `data_dict` dictionary. Each key (`Variable Names` and `Definition`) becomes a column name, while each value (a list of variables for `Variable Names` and a list of definitions for `Definition`) becomes the 'data' or 'information' in each row for each column.
@@ -138,7 +138,7 @@ adoption_counts_tbl = adoption_counts.copy()
 # Add a total column for all adoptions to the display (_tbl) table
 adoption_counts_tbl ['Total'] = adoption_counts_tbl.sum(axis = 1)
 # Use display(Markdown()) to render the table in the output
-display(Markdown(pd.DataFrame(adoption_counts_tbl).to_markdown()))
+display(Markdown(pd.DataFrame(adoption_counts_tbl).to_markdown(index = False)))
 ```
 
 ## Data Exploration
