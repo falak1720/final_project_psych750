@@ -192,12 +192,12 @@ ax.set_xlabel('')
 ax.set_ylabel('Number of Adoptions')
 # Set a title
 ax.set_title('Pet Adoptions by Month and Species')
-
-# Add legend in lower right, entries side by side, without a title
 ax.legend(loc='lower right', fontsize='small')
-ax.set_xticks(range(12))
 
-# One tick per month, labels rotated 45 degrees for better readability
+# Move legend to lower right, entries side by side, without a title
+sns.move_legend(ax, 'lower right', ncol=2, title=None)
+
+# Rotate the x-axis labels 45 degrees for better readability
 ax.set_xticks(range(len(adoption_counts.index)))
 _ = ax.set_xticklabels(adoption_counts.index, rotation=45, ha='right')
 
