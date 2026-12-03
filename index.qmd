@@ -75,7 +75,7 @@ These data contain `{python} f"{obs:,}"` observations and `{python} cols` column
 #| tbl-summary: "Random sample of 3 observations from the Seattle pets dataset."
 
 # Review a sample of the data
-display(Markdown(df.sample(3).to_markdown(index = False)))
+display(Markdown(df[['license_issue_date', 'species']].sample(3).to_markdown(index = False)))
 ```
 
 A common pattern when working with data in Python, a Quarto document, or a Jupyter notebook is to create a "data dictionary" that describes the variables in the dataset. This dictionary is useful for understanding the data and for documentation purposes. Here the code creates that dictionary and then uses Pandas to render a table that operates as a data dictionary for readers.
@@ -138,7 +138,7 @@ adoption_counts_tbl = adoption_counts.copy()
 # Add a total column for all adoptions to the display (_tbl) table
 adoption_counts_tbl ['Total'] = adoption_counts_tbl.sum(axis = 1)
 # Use display(Markdown()) to render the table in the output
-display(Markdown(pd.DataFrame(adoption_counts_tbl).to_markdown(index = False)))
+display(Markdown(adoption_counts_tbl.reset_index().to_markdown(index = False)))
 ```
 
 ## Data Exploration
@@ -151,7 +151,7 @@ As there are `{python} f"{df.shape[0]:,}"` observations and `{python} df.shape[1
 #| tbl-summary: "Random sample of 3 observations from the Seattle pets dataset."
 
 # Review a sample of the data
-display(Markdown(df.sample(3).to_markdown(index = False)))
+display(Markdown(df[['license_issue_date', 'species']].sample(3).to_markdown(index = False)))
 ```
 
 The first column, `{python} df.columns[0]`, describes the date the pet was adopted. The second column, `{python} df.columns[1]`, contains the species of the pet, which is either "Cat" or "Dog". @tbl-sample-data-b shows a random sample of the data while overall the earliest date in this column is `{python} pd.to_datetime(df['license_issue_date']).min().strftime('%B %d, %Y')` and the latest date is `{python} pd.to_datetime(df['license_issue_date']).max().strftime('%B %d, %Y')`. There are `{python} f"{df['species'].value_counts()['Cat']:,}"` cats and `{python} f"{df['species'].value_counts()['Dog']:,}"` dogs in the dataset.
