@@ -1,9 +1,8 @@
 ---
 title: "A paper about Cat & Dog adoption in Seattle"
 date: today
-author: "falak"
-name: Data Science + Human Behavior Program
-affiliation: University of Wisconsin-Madison
+author: "falak, Data Science + Human Behavior Program"
+affiliation: "University of Wisconsin-Madison"
 abstract: "This paper analyzes adoption trends for cats and dogs in Seattle using data 
 from the TidyTuesday project. 
 Our data visualization and tabulation reveal distinct seasonal patterns for each species, 
