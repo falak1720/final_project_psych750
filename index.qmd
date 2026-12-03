@@ -1,5 +1,5 @@
 ---
-title: "A paper about Cat & Dog adoption in Seattle"
+title: "A Paper About Cat + Dog Adoption In Seattle"
 date: today
 author:
   - name: Falak
