@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="falak">
+<meta name="author" content="Falak">
 <meta name="dcterms.date" content="2026-12-03">
 
-<title>final project</title>
+<title>A paper about Cat &amp; Dog adoption in Seattle – final project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -228,20 +228,27 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">final project</h1>
+<h1 class="title">A paper about Cat &amp; Dog adoption in Seattle</h1>
 </div>
 
 
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Falak </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            University of Wisconsin-Madison
+          </p>
+      </div>
+  </div>
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>falak </p>
-          </div>
-  </div>
-    
+      
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
@@ -267,7 +274,7 @@ window.Quarto = {
 <h1>Setup, Data Exploration, Data Preparation</h1>
 <p>This paper uses the standard data science Python stack including <code>pandas</code>, <code>numpy</code>, <code>seaborn</code>, and <code>matplotlib</code>. We<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> set Seaborn’s context to “talk” for larger, more presentation-friendly fonts.</p>
 <p>First we <code>import pandas as pd</code> for data manipulation and <code>import numpy as np</code> for numerical operations. We then import <code>seaborn</code> and <code>matplotlib.pyplot</code> for data visualization. After that we also import <code>chi2_contingency</code> from <code>scipy.stats</code> for our statistical analysis. From <code>IPython.display</code> we import <code>display</code> and <code>Markdown</code> for better formatted output. We set a random seed with <code>np.random.seed(42)</code> for reproducibility and set the default seaborn context to “talk” with <code>sns.set_context('talk')</code> for larger, more reader-friendly fonts.</p>
-<div id="6b6146fd" class="cell" data-execution_count="1">
+<div id="157a4e46" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standard data and numeric imports</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -291,7 +298,7 @@ window.Quarto = {
 <p>Data for this analysis comes from the TidyTuesday project <span class="citation" data-cites="tidytuesday2019seattlepets">(<a href="#ref-tidytuesday2019seattlepets" role="doc-biblioref">R4DS Online Learning Community 2019</a>)</span>. The following code loads the Seattle pets dataset from the tidy tuesday repository using a common pattern that involves saving the web address (component parts) as Python strings. The Python strings then pass into <code>pd.read_csv()</code> with the <code>+</code> operator to concatenate the strings and create the full URL. The <code>pd.read_csv()</code> function downloads and reads the data into a pandas DataFrame.</p>
 <p>Also performed by this code is the removal of pets that are not cats or dogs. Passing the <code>df['species'].isin(['Cat', 'Dog'])</code> filter (within the square bracket index notation) to the DataFrame returns only the rows where the species column contains either ‘Cat’ or ‘Dog’. Passing a filter into the square bracket index notation is another common pattern when “filtering” a Pandas DataFrame. Finally the <code>df = df.dropna()</code> removes any rows where the species column is null.</p>
 <p>After drawing a sample of the data with <code>df.sample(frac=0.1)</code>, we report the number of observations and columns in the dataset from the <code>df.shape</code> attribute.</p>
-<div id="f0c6d92d" class="cell" data-execution_count="2">
+<div id="e384e0b2" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Establish data location as Python strings</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>web <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/"</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> <span class="st">"/rfordatascience/tidytuesday/main/data/2019/2019-03-26/"</span></span>
@@ -315,7 +322,7 @@ window.Quarto = {
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Report the number of observations and columns.</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>obs, cols <span class="op">=</span> df.shape</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>df.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="11">
 <pre><code>(5248, 2)</code></pre>
 </div>
 </div>
@@ -323,13 +330,13 @@ window.Quarto = {
 <div class="cell" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Review a sample of the data</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>df.sample(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-sample-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="3">
+<div id="tbl-sample-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Sample of Seattle Pets Dataset
 </figcaption>
 <div aria-describedby="tbl-sample-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 
 
@@ -376,7 +383,7 @@ Table&nbsp;1: Sample of Seattle Pets Dataset
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Use display(Markdown()) to render the table in the output</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>display(Markdown(pd.DataFrame(data_dict).to_markdown()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-data-dictionary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Variables describing pet licenses in Seattle." data-execution_count="4">
+<div id="tbl-data-dictionary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4" data-tbl-summary="Variables describing pet licenses in Seattle.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Data Dictionary for Seattle Pets Dataset
@@ -460,7 +467,7 @@ Table&nbsp;2: Data Dictionary for Seattle Pets Dataset
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>adoption_counts_tbl [<span class="st">'Total'</span>] <span class="op">=</span> adoption_counts_tbl.<span class="bu">sum</span>(axis <span class="op">=</span> <span class="dv">1</span>)</span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Use display(Markdown()) to render the table in the output</span></span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>display(Markdown(pd.DataFrame(adoption_counts_tbl).to_markdown()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-adoptions-by-month" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Adoptions by month and species." data-execution_count="5">
+<div id="tbl-adoptions-by-month" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5" data-tbl-summary="Adoptions by month and species.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adoptions-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: A monthly tally of dog and cat adoptions in Seattle.
@@ -563,7 +570,7 @@ Table&nbsp;3: A monthly tally of dog and cat adoptions in Seattle.
 <div class="cell" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Review a sample of the data</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>display(Markdown(df.sample(<span class="dv">3</span>).to_markdown()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-sample-data-b" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="6">
+<div id="tbl-sample-data-b" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset.">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-data-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;4: Sample of Seattle Pets Dataset
@@ -632,7 +639,8 @@ Table&nbsp;4: Sample of Seattle Pets Dataset
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">12</span>))</span>
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co"># One tick per month, labels rotated 45 degrees for better readability</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> ax.set_xticklabels(adoption_counts.index, rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="bu">len</span>(adoption_counts.index)))</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> ax.set_xticklabels(adoption_counts.index, rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="fig-adoptions-by-month" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -662,7 +670,7 @@ H_1: \text{Species Choice} = f(\text{Month})
 <p>Two categorical variables, species (cat or dog) and month (January through December), call for a chi-square test of independence. <a href="#tbl-adoptions-by-month" class="quarto-xref">Table&nbsp;3</a> already counts how many cats and dogs were licensed in each month. The test compares those observed counts to the counts we would expect if species had nothing to do with month. A large gap between observed and expected counts is evidence against the null hypothesis in <a href="#eq-null" class="quarto-xref">Equation&nbsp;1</a>, and a small gap means we cannot reject it. The chi2 test statistic measures the size of the gap between observed and expected counts in a standardized way.</p>
 <p>The p-value then tells us the probability of observing a gap this large (or larger) if the null hypothesis were true. A small p-value (typically less than 0.05) indicates that the observed data are unlikely under the null hypothesis, leading us to reject the null hypothesis in favor of the alternative.</p>
 <p>To build output that updates automatically when the data change, we use Python code to perform the chi-square test and format the results into a natural language summary. The code first tests if <code>p_value</code> is greater than or equal to 0.05, and if so, it sets <code>nhst_result</code> to a string that states the p-value is greater than the conventional significance level of 0.05 and that we have no evidence to reject the null hypothesis. If the p-value is less than 0.05, it sets <code>nhst_result</code> to a string that states the p-value is less than the conventional significance level of 0.05 and that we have evidence to reject the null hypothesis. The manuscript then uses inline code that then renders that result.</p>
-<div id="66939162" class="cell" data-execution_count="8">
+<div id="2d07b94a" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform chi-square test of independence</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, exp_count <span class="op">=</span> chi2_contingency(pd.crosstab(df[<span class="st">'species'</span>], df[<span class="st">'month'</span>]))</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -686,7 +694,7 @@ H_1: \text{Species Choice} = f(\text{Month})
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
 <p>To further develop the discussion and narrative first extract the key values we want to highlight. We also use another conditional to populate <code>finding</code>, <code>spread_note</code>, and <code>implication</code> variables with text that is conditional on the test result and that will be used to write the discussion.</p>
-<div id="a1f7c2b0" class="cell" data-execution_count="9">
+<div id="750af969" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull values used in the discussion text from the analysis above</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly totals (cats + dogs)</span></span>
