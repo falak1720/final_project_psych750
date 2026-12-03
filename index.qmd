@@ -2,7 +2,7 @@
 title: "A Paper About Cat + Dog Adoptions In Seattle"
 date: today
 author: 
-  name: Data Science + Human Behavior Program
+  name: Fnu Falak, Data Science + Human Behavior Program
   affiliation: University of Wisconsin-Madison
 abstract: "This paper analyzes adoption trends for cats and dogs in Seattle using data from the TidyTuesday project. Our data visualization and tabulation reveal distinct seasonal patterns for each species, with dogs showing stronger summer peaks and much more dramatic late summer or early fall reductions. However a closer look using Chi2 analysis suggests that the difference in seasonal patterns between dogs and cats is not statistically significant."
 bibliography: references.bib
