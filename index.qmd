@@ -65,7 +65,6 @@ df = df.sample(frac=0.1)
 
 # Report the number of observations and columns.
 obs, cols = df.shape
-df.shape
 ```
 
 These data contain `{python} f"{obs:,}"` observations and `{python} cols` columns. Using the `sample()` method, we inspect a random sample of the data to see the structure of the dataset. Viewing a sample of the data can help identify potential issues with the data and provide insight into the data types of each column, the range of values, and other characteristics.
