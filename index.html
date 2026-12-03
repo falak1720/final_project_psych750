@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Falak">
+<meta name="author" content="Data Science + Human Behavior Program">
 <meta name="dcterms.date" content="2026-12-03">
 
-<title>A paper about Cat &amp; Dog adoption in Seattle – final project</title>
+<title>A Paper About Cat + Dog Adoptions In Seattle – final project</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -85,7 +85,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -130,9 +130,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
-
-<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -228,7 +225,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">A paper about Cat &amp; Dog adoption in Seattle</h1>
+<h1 class="title">A Paper About Cat + Dog Adoptions In Seattle</h1>
 </div>
 
 
@@ -237,7 +234,7 @@ window.Quarto = {
   <div class="quarto-title-meta-heading">Affiliation</div>
   
     <div class="quarto-title-meta-contents">
-    <p class="author">Falak </p>
+    <p class="author">Data Science + Human Behavior Program </p>
   </div>
   <div class="quarto-title-meta-contents">
         <p class="affiliation">
@@ -274,7 +271,7 @@ window.Quarto = {
 <h1>Setup, Data Exploration, Data Preparation</h1>
 <p>This paper uses the standard data science Python stack including <code>pandas</code>, <code>numpy</code>, <code>seaborn</code>, and <code>matplotlib</code>. We<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> set Seaborn’s context to “talk” for larger, more presentation-friendly fonts.</p>
 <p>First we <code>import pandas as pd</code> for data manipulation and <code>import numpy as np</code> for numerical operations. We then import <code>seaborn</code> and <code>matplotlib.pyplot</code> for data visualization. After that we also import <code>chi2_contingency</code> from <code>scipy.stats</code> for our statistical analysis. From <code>IPython.display</code> we import <code>display</code> and <code>Markdown</code> for better formatted output. We set a random seed with <code>np.random.seed(42)</code> for reproducibility and set the default seaborn context to “talk” with <code>sns.set_context('talk')</code> for larger, more reader-friendly fonts.</p>
-<div id="9e1eb41b" class="cell" data-execution_count="1">
+<div id="4588692a" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standard data and numeric imports</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -298,7 +295,7 @@ window.Quarto = {
 <p>Data for this analysis comes from the TidyTuesday project <span class="citation" data-cites="tidytuesday2019seattlepets">(<a href="#ref-tidytuesday2019seattlepets" role="doc-biblioref">R4DS Online Learning Community 2019</a>)</span>. The following code loads the Seattle pets dataset from the tidy tuesday repository using a common pattern that involves saving the web address (component parts) as Python strings. The Python strings then pass into <code>pd.read_csv()</code> with the <code>+</code> operator to concatenate the strings and create the full URL. The <code>pd.read_csv()</code> function downloads and reads the data into a pandas DataFrame.</p>
 <p>Also performed by this code is the removal of pets that are not cats or dogs. Passing the <code>df['species'].isin(['Cat', 'Dog'])</code> filter (within the square bracket index notation) to the DataFrame returns only the rows where the species column contains either ‘Cat’ or ‘Dog’. Passing a filter into the square bracket index notation is another common pattern when “filtering” a Pandas DataFrame. Finally the <code>df = df.dropna()</code> removes any rows where the species column is null.</p>
 <p>After drawing a sample of the data with <code>df.sample(frac=0.1)</code>, we report the number of observations and columns in the dataset from the <code>df.shape</code> attribute.</p>
-<div id="8c02b9e7" class="cell" data-execution_count="2">
+<div id="50c41f53" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Establish data location as Python strings</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>web <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/"</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>path <span class="op">=</span> <span class="st">"/rfordatascience/tidytuesday/main/data/2019/2019-03-26/"</span></span>
@@ -320,54 +317,41 @@ window.Quarto = {
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.sample(frac<span class="op">=</span><span class="fl">0.1</span>)</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Report the number of observations and columns.</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>obs, cols <span class="op">=</span> df.shape</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>df.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="11">
-<pre><code>(5248, 2)</code></pre>
-</div>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>obs, cols <span class="op">=</span> df.shape</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>These data contain 5,248 observations and 2 columns. Using the <code>sample()</code> method, we inspect a random sample of the data to see the structure of the dataset. Viewing a sample of the data can help identify potential issues with the data and provide insight into the data types of each column, the range of values, and other characteristics.</p>
 <div class="cell" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Review a sample of the data</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>df.sample(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-sample-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset.">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Review a sample of the data</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>display(Markdown(df[[<span class="st">'license_issue_date'</span>, <span class="st">'species'</span>]].sample(<span class="dv">3</span>).to_markdown(index <span class="op">=</span> <span class="va">False</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-sample-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="3">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Sample of Seattle Pets Dataset
 </figcaption>
 <div aria-describedby="tbl-sample-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="12">
-<div>
-
-
-<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<div class="cell-output cell-output-display cell-output-markdown">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">license_issue_date</th>
-<th data-quarto-table-cell-role="th">species</th>
+<th style="text-align: left;">license_issue_date</th>
+<th style="text-align: left;">species</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">37025</th>
-<td>February 01 2018</td>
-<td>Cat</td>
+<td style="text-align: left;">February 01 2018</td>
+<td style="text-align: left;">Cat</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">37439</th>
-<td>February 14 2018</td>
-<td>Dog</td>
+<td style="text-align: left;">February 14 2018</td>
+<td style="text-align: left;">Dog</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">27121</th>
-<td>May 15 2018</td>
-<td>Dog</td>
+<td style="text-align: left;">May 15 2018</td>
+<td style="text-align: left;">Dog</td>
 </tr>
 </tbody>
 </table>
-
-</div>
 </div>
 </div>
 </figure>
@@ -375,15 +359,15 @@ Table&nbsp;1: Sample of Seattle Pets Dataset
 </div>
 <p>A common pattern when working with data in Python, a Quarto document, or a Jupyter notebook is to create a “data dictionary” that describes the variables in the dataset. This dictionary is useful for understanding the data and for documentation purposes. Here the code creates that dictionary and then uses Pandas to render a table that operates as a data dictionary for readers.</p>
 <div class="cell" data-tbl-summary="Variables describing pet licenses in Seattle." data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare a data dictionary for the variables in the dataset</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>data_dict <span class="op">=</span> {</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Variable Names'</span>: [<span class="st">'license_issue_date'</span>, <span class="st">'license_number'</span>, </span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'animals_name'</span>, <span class="st">'species'</span>, <span class="st">'primary_breed'</span>], <span class="st">'Definition'</span>: [<span class="st">'Date the pet was licensed'</span>, </span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Unique license number'</span>, <span class="st">'Name of the pet'</span>, <span class="st">'Species of the pet'</span>, <span class="st">'Primary breed of the pet'</span>]}</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Use display(Markdown()) to render the table in the output</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>display(Markdown(pd.DataFrame(data_dict).to_markdown()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-data-dictionary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4" data-tbl-summary="Variables describing pet licenses in Seattle.">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare a data dictionary for the variables in the dataset</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>data_dict <span class="op">=</span> {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Variable Names'</span>: [<span class="st">'license_issue_date'</span>, <span class="st">'license_number'</span>, </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'animals_name'</span>, <span class="st">'species'</span>, <span class="st">'primary_breed'</span>], <span class="st">'Definition'</span>: [<span class="st">'Date the pet was licensed'</span>, </span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Unique license number'</span>, <span class="st">'Name of the pet'</span>, <span class="st">'Species of the pet'</span>, <span class="st">'Primary breed of the pet'</span>]}</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Use display(Markdown()) to render the table in the output</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>display(Markdown(pd.DataFrame(data_dict).to_markdown(index <span class="op">=</span> <span class="va">False</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-data-dictionary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Variables describing pet licenses in Seattle." data-execution_count="4">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Data Dictionary for Seattle Pets Dataset
@@ -393,34 +377,28 @@ Table&nbsp;2: Data Dictionary for Seattle Pets Dataset
 <table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;"></th>
 <th style="text-align: left;">Variable Names</th>
 <th style="text-align: left;">Definition</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">0</td>
 <td style="text-align: left;">license_issue_date</td>
 <td style="text-align: left;">Date the pet was licensed</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1</td>
 <td style="text-align: left;">license_number</td>
 <td style="text-align: left;">Unique license number</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">2</td>
 <td style="text-align: left;">animals_name</td>
 <td style="text-align: left;">Name of the pet</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">3</td>
 <td style="text-align: left;">species</td>
 <td style="text-align: left;">Species of the pet</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">4</td>
 <td style="text-align: left;">primary_breed</td>
 <td style="text-align: left;">Primary breed of the pet</td>
 </tr>
@@ -450,24 +428,24 @@ Table&nbsp;2: Data Dictionary for Seattle Pets Dataset
 <p>To derive the calendar month, we could use multiple approaches. One of the most common would be an anonymous lambda function within the Pandas <code>apply()</code> method as follows, <code>df['license_issue_date'].apply(lambda x: x.split(' ')[0])</code>. Another approach is to use a list comprehension as follows, <code>[x.split(' ')[0] for x in df['license_issue_date']]</code>. Both approaches extract the month from the <code>license_issue_date</code> column. We then remap the month names to abbreviations with numbers to facilitate sorting and plotting.</p>
 <p>Finally, turning to <code>pd.crosstab()</code> we create a tally of adoptions by month and species in <code>adoption_counts</code> for analysis and visualization, <a href="#fig-adoptions-by-month" class="quarto-xref">Figure&nbsp;1</a>. And for tabulation we create a copy of the tally in <code>adoption_counts_tbl</code> for display which also contains a column showing the monthly total of both cat and dog adoptions, <a href="#tbl-adoptions-by-month" class="quarto-xref">Table&nbsp;3</a>.</p>
 <div class="cell" data-tbl-summary="Adoptions by month and species." data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Derive calendar month from license_issue_date (using list comprehension)</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'month'</span>] <span class="op">=</span> [x.split(<span class="st">' '</span>)[<span class="dv">0</span>] <span class="cf">for</span> x <span class="kw">in</span> df[<span class="st">'license_issue_date'</span>]]</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Remap month names to abbreviations with number</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'month'</span>] <span class="op">=</span> df[<span class="st">'month'</span>].<span class="bu">map</span>({<span class="st">'January'</span>: <span class="st">'01 Jan'</span>, <span class="st">'February'</span>: <span class="st">'02 Feb'</span>, </span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'March'</span>: <span class="st">'03 Mar'</span>, <span class="st">'April'</span>: <span class="st">'04 Apr'</span>, <span class="st">'May'</span>: <span class="st">'05 May'</span>, <span class="st">'June'</span>: <span class="st">'06 Jun'</span>, </span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'July'</span>: <span class="st">'07 Jul'</span>, <span class="st">'August'</span>: <span class="st">'08 Aug'</span>, <span class="st">'September'</span>: <span class="st">'09 Sep'</span>, <span class="st">'October'</span>: </span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'10 Oct'</span>, <span class="st">'November'</span>: <span class="st">'11 Nov'</span>, <span class="st">'December'</span>: <span class="st">'12 Dec'</span>})</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect results: Create crosstab of adoptions by month and species</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>adoption_counts <span class="op">=</span> pd.crosstab(df[<span class="st">'month'</span>], df[<span class="st">'species'</span>])</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a copy with the _tbl suffix for display purposes</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>adoption_counts_tbl <span class="op">=</span> adoption_counts.copy()</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a total column for all adoptions to the display (_tbl) table</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>adoption_counts_tbl [<span class="st">'Total'</span>] <span class="op">=</span> adoption_counts_tbl.<span class="bu">sum</span>(axis <span class="op">=</span> <span class="dv">1</span>)</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Use display(Markdown()) to render the table in the output</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>display(Markdown(pd.DataFrame(adoption_counts_tbl).to_markdown()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-adoptions-by-month" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5" data-tbl-summary="Adoptions by month and species.">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Derive calendar month from license_issue_date (using list comprehension)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'month'</span>] <span class="op">=</span> [x.split(<span class="st">' '</span>)[<span class="dv">0</span>] <span class="cf">for</span> x <span class="kw">in</span> df[<span class="st">'license_issue_date'</span>]]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Remap month names to abbreviations with number</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'month'</span>] <span class="op">=</span> df[<span class="st">'month'</span>].<span class="bu">map</span>({<span class="st">'January'</span>: <span class="st">'01 Jan'</span>, <span class="st">'February'</span>: <span class="st">'02 Feb'</span>, </span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'March'</span>: <span class="st">'03 Mar'</span>, <span class="st">'April'</span>: <span class="st">'04 Apr'</span>, <span class="st">'May'</span>: <span class="st">'05 May'</span>, <span class="st">'June'</span>: <span class="st">'06 Jun'</span>, </span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'July'</span>: <span class="st">'07 Jul'</span>, <span class="st">'August'</span>: <span class="st">'08 Aug'</span>, <span class="st">'September'</span>: <span class="st">'09 Sep'</span>, <span class="st">'October'</span>: </span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'10 Oct'</span>, <span class="st">'November'</span>: <span class="st">'11 Nov'</span>, <span class="st">'December'</span>: <span class="st">'12 Dec'</span>})</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect results: Create crosstab of adoptions by month and species</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>adoption_counts <span class="op">=</span> pd.crosstab(df[<span class="st">'month'</span>], df[<span class="st">'species'</span>])</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a copy with the _tbl suffix for display purposes</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>adoption_counts_tbl <span class="op">=</span> adoption_counts.copy()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a total column for all adoptions to the display (_tbl) table</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>adoption_counts_tbl [<span class="st">'Total'</span>] <span class="op">=</span> adoption_counts_tbl.<span class="bu">sum</span>(axis <span class="op">=</span> <span class="dv">1</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Use display(Markdown()) to render the table in the output</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>display(Markdown(adoption_counts_tbl.reset_index().to_markdown(index <span class="op">=</span> <span class="va">False</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-adoptions-by-month" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Adoptions by month and species." data-execution_count="5">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adoptions-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: A monthly tally of dog and cat adoptions in Seattle.
@@ -568,9 +546,9 @@ Table&nbsp;3: A monthly tally of dog and cat adoptions in Seattle.
 <h2 class="anchored" data-anchor-id="data-exploration">Data Exploration</h2>
 <p>As there are 5,248 observations and 3 columns, we take a look at the data to better understand it.</p>
 <div class="cell" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Review a sample of the data</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>display(Markdown(df.sample(<span class="dv">3</span>).to_markdown()))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div id="tbl-sample-data-b" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset.">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Review a sample of the data</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>display(Markdown(df[[<span class="st">'license_issue_date'</span>, <span class="st">'species'</span>]].sample(<span class="dv">3</span>).to_markdown(index <span class="op">=</span> <span class="va">False</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-sample-data-b" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-summary="Random sample of 3 observations from the Seattle pets dataset." data-execution_count="6">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sample-data-b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;4: Sample of Seattle Pets Dataset
@@ -580,30 +558,22 @@ Table&nbsp;4: Sample of Seattle Pets Dataset
 <table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: right;"></th>
 <th style="text-align: left;">license_issue_date</th>
 <th style="text-align: left;">species</th>
-<th style="text-align: left;">month</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">47756</td>
 <td style="text-align: left;">March 27 2018</td>
 <td style="text-align: left;">Dog</td>
-<td style="text-align: left;">03 Mar</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">50441</td>
 <td style="text-align: left;">September 01 2017</td>
 <td style="text-align: left;">Dog</td>
-<td style="text-align: left;">09 Sep</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">5696</td>
 <td style="text-align: left;">November 05 2018</td>
 <td style="text-align: left;">Dog</td>
-<td style="text-align: left;">11 Nov</td>
 </tr>
 </tbody>
 </table>
@@ -619,28 +589,28 @@ Table&nbsp;4: Sample of Seattle Pets Dataset
 <h2 class="anchored" data-anchor-id="visualization">Visualization</h2>
 <p>In <a href="#fig-adoptions-by-month" class="quarto-xref">Figure&nbsp;1</a> we show the number of cats and dogs adopted each month also as shown in <a href="#tbl-adoptions-by-month" class="quarto-xref">Table&nbsp;3</a>. Months run from January through December along the horizontal axis, and adoption counts appear on the vertical axis, with cats plotted as circles on a dashed line and dogs as squares on a dotted line. For example, dog adoptions jumped from roughly 210 in March to about 330 in April, while cat adoptions rose from their yearly low of about 80 to around 145 over the same month. Dogs were adopted more often than cats in every month, often by a margin of 100 or more, and both species ended the year at their highest levels, with about 365 dog and 175 cat adoptions in December. These patterns may reflect seasonal factors such as spring adoption events or holiday-season adoptions.</p>
 <div id="cell-fig-adoptions-by-month" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Instantiate the fig and ax objects with a figsize of 7in wide by 3in tall</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize <span class="op">=</span> (<span class="dv">7</span>,<span class="dv">3</span>))</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the lineplot with Seaborn</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>styles <span class="op">=</span> {<span class="st">'Cat'</span>:{<span class="st">'marker'</span>: <span class="st">'o'</span>, <span class="st">'linestyle'</span>: <span class="st">'--'</span>}, <span class="st">'Dog'</span>:{<span class="st">'marker'</span>: <span class="st">'s'</span>, <span class="st">'linestyle'</span>: <span class="st">':'</span>}}</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> [<span class="st">'Cat'</span>, <span class="st">'Dog'</span>]:</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    adoption_counts_tbl[x].plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">'black'</span>, markersize<span class="op">=</span><span class="dv">6</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span>x, <span class="op">**</span>styles[x])</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Customize the plot</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">''</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Set a y-axis label</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">'Number of Adoptions'</span>)</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Set a title</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Pet Adoptions by Month and Species'</span>)</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Add legend in lower right, entries side by side, without a title</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">'lower right'</span>, fontsize<span class="op">=</span><span class="st">'small'</span>)</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">12</span>))</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co"># One tick per month, labels rotated 45 degrees for better readability</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="bu">len</span>(adoption_counts.index)))</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> ax.set_xticklabels(adoption_counts.index, rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Instantiate the fig and ax objects with a figsize of 7in wide by 3in tall</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize <span class="op">=</span> (<span class="dv">7</span>,<span class="dv">3</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the lineplot with Seaborn</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>styles <span class="op">=</span> {<span class="st">'Cat'</span>:{<span class="st">'marker'</span>: <span class="st">'o'</span>, <span class="st">'linestyle'</span>: <span class="st">'--'</span>}, <span class="st">'Dog'</span>:{<span class="st">'marker'</span>: <span class="st">'s'</span>, <span class="st">'linestyle'</span>: <span class="st">':'</span>}}</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> [<span class="st">'Cat'</span>, <span class="st">'Dog'</span>]:</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    adoption_counts_tbl[x].plot(ax<span class="op">=</span>ax, color<span class="op">=</span><span class="st">'black'</span>, markersize<span class="op">=</span><span class="dv">6</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span>x, <span class="op">**</span>styles[x])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Customize the plot</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">''</span>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Set a y-axis label</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">'Number of Adoptions'</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Set a title</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Pet Adoptions by Month and Species'</span>)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">'lower right'</span>, fontsize<span class="op">=</span><span class="st">'small'</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Move legend to lower right, entries side by side, without a title</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>sns.move_legend(ax, <span class="st">'lower right'</span>, ncol<span class="op">=</span><span class="dv">2</span>, title<span class="op">=</span><span class="va">None</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Rotate the x-axis labels 45 degrees for better readability</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="bu">len</span>(adoption_counts.index)))</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>_ <span class="op">=</span> ax.set_xticklabels(adoption_counts.index, rotation<span class="op">=</span><span class="dv">45</span>, ha<span class="op">=</span><span class="st">'right'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="fig-adoptions-by-month" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -670,75 +640,75 @@ H_1: \text{Species Choice} = f(\text{Month})
 <p>Two categorical variables, species (cat or dog) and month (January through December), call for a chi-square test of independence. <a href="#tbl-adoptions-by-month" class="quarto-xref">Table&nbsp;3</a> already counts how many cats and dogs were licensed in each month. The test compares those observed counts to the counts we would expect if species had nothing to do with month. A large gap between observed and expected counts is evidence against the null hypothesis in <a href="#eq-null" class="quarto-xref">Equation&nbsp;1</a>, and a small gap means we cannot reject it. The chi2 test statistic measures the size of the gap between observed and expected counts in a standardized way.</p>
 <p>The p-value then tells us the probability of observing a gap this large (or larger) if the null hypothesis were true. A small p-value (typically less than 0.05) indicates that the observed data are unlikely under the null hypothesis, leading us to reject the null hypothesis in favor of the alternative.</p>
 <p>To build output that updates automatically when the data change, we use Python code to perform the chi-square test and format the results into a natural language summary. The code first tests if <code>p_value</code> is greater than or equal to 0.05, and if so, it sets <code>nhst_result</code> to a string that states the p-value is greater than the conventional significance level of 0.05 and that we have no evidence to reject the null hypothesis. If the p-value is less than 0.05, it sets <code>nhst_result</code> to a string that states the p-value is less than the conventional significance level of 0.05 and that we have evidence to reject the null hypothesis. The manuscript then uses inline code that then renders that result.</p>
-<div id="24bbce3a" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform chi-square test of independence</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, exp_count <span class="op">=</span> chi2_contingency(pd.crosstab(df[<span class="st">'species'</span>], df[<span class="st">'month'</span>]))</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&gt;=</span> <span class="fl">0.05</span>:</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    nhst_result <span class="op">=</span> <span class="st">"""This p-value is greater than the conventional </span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="st">    significance level of 0.05, meaning that given these data and </span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="st">    these tests we have no evidence to reject the null hypothesis. </span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">    This means that we conclude there is no evidence of an </span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">    association between choice of pet species and month.</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">    """</span>.replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>)</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    nhst_result <span class="op">=</span> <span class="st">"""This p-value is less than the conventional </span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="st">    significance level of 0.05, meaning that given these data and </span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="st">    these tests we have evidence to reject the null hypothesis. We </span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="st">    conclude that there is evidence in favor of believing that choice </span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="st">    of pet species may be a function of month or season.</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="st">    """</span>.replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="9938481e" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform chi-square test of independence</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>chi2, p_value, dof, exp_count <span class="op">=</span> chi2_contingency(pd.crosstab(df[<span class="st">'species'</span>], df[<span class="st">'month'</span>]))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&gt;=</span> <span class="fl">0.05</span>:</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    nhst_result <span class="op">=</span> <span class="st">"""This p-value is greater than the conventional </span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="st">    significance level of 0.05, meaning that given these data and </span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="st">    these tests we have no evidence to reject the null hypothesis. </span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="st">    This means that we conclude there is no evidence of an </span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="st">    association between choice of pet species and month.</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="st">    """</span>.replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    nhst_result <span class="op">=</span> <span class="st">"""This p-value is less than the conventional </span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="st">    significance level of 0.05, meaning that given these data and </span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="st">    these tests we have evidence to reject the null hypothesis. We </span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="st">    conclude that there is evidence in favor of believing that choice </span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="st">    of pet species may be a function of month or season.</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="st">    """</span>.replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The chi-square test of independence yields a test statistic of 14.2179 with 11 degrees of freedom and a p-value of 0.2212. This p-value is greater than the conventional significance level of 0.05, meaning that given these data and these tests we have no evidence to reject the null hypothesis. This means that we conclude there is no evidence of an association between choice of pet species and month.</p>
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
 <p>To further develop the discussion and narrative first extract the key values we want to highlight. We also use another conditional to populate <code>finding</code>, <code>spread_note</code>, and <code>implication</code> variables with text that is conditional on the test result and that will be used to write the discussion.</p>
-<div id="06be7274" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull values used in the discussion text from the analysis above</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly totals (cats + dogs)</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>monthly_total <span class="op">=</span> adoption_counts_tbl[<span class="st">'Total'</span>]</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Cat percentage of each month's licenses</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>cat_share <span class="op">=</span> adoption_counts_tbl[<span class="st">'Cat'</span>] <span class="op">/</span> monthly_total <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Find busiest and quietest months</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>busiest <span class="op">=</span> monthly_total.idxmax()</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>busiest_n <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>monthly_total<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:,}</span><span class="ss">"</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>quietest <span class="op">=</span> monthly_total.idxmin()</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>quietest_n <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>monthly_total<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:,}</span><span class="ss">"</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Find months with highest and lowest cat percentages</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>share_hi_month <span class="op">=</span> cat_share.idxmax()</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>share_hi <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>cat_share<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss">"</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>share_lo_month <span class="op">=</span> cat_share.idxmin()</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>share_lo <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>cat_share<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.1f}</span><span class="ss">"</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Wording that depends on the outcome of the test</span></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&gt;=</span> <span class="fl">0.05</span>:</span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    finding <span class="op">=</span> <span class="st">"""In other words, we did not find evidence that the mix of </span></span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="st">    cats and dogs changes from month to month."""</span></span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    spread_note <span class="op">=</span> <span class="st">"""That spread is within what chance variation could </span></span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="st">    plausibly produce in a sample of this size."""</span></span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    implication <span class="op">=</span> <span class="st">"""for registries, shelters, and veterinarians, this means </span></span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="st">    our data do not support planning around species-specific seasons. </span></span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="st">    The swing in overall volume is a more concrete planning target, </span></span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="st">    and, as the introduction anticipated, a null result is still a useful </span></span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="st">    answer: the calendar alone does not tell us whether to expect more </span></span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="st">    cats or more dogs."""</span></span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>    finding <span class="op">=</span> <span class="st">"""In other words, we found evidence that the mix of cats </span></span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="st">    and dogs changes from month to month, which supports the idea that </span></span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="st">    cats and dogs have their seasons."""</span></span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>    spread_note <span class="op">=</span> <span class="st">"""A spread this wide is unlikely to be explained by </span></span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="st">    chance alone."""</span></span>
-<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>    implication <span class="op">=</span> <span class="st">"""for registries, shelters, and veterinarians, this </span></span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="st">    suggests that planning around species-specific seasons may pay off, </span></span>
-<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a><span class="st">    for example by timing adoption events, staffing, and supplies to the </span></span>
-<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a><span class="st">    months when one species is in higher demand."""</span></span>
-<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>finding, spread_note, implication <span class="op">=</span> [</span>
-<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>    s.replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>) <span class="cf">for</span> s <span class="kw">in</span> (finding, spread_note, implication)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6d52db77" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pull values used in the discussion text from the analysis above</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Monthly totals (cats + dogs)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>monthly_total <span class="op">=</span> adoption_counts_tbl[<span class="st">'Total'</span>]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Cat percentage of each month's licenses</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>cat_share <span class="op">=</span> adoption_counts_tbl[<span class="st">'Cat'</span>] <span class="op">/</span> monthly_total <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Find busiest and quietest months</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>busiest <span class="op">=</span> monthly_total.idxmax()</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>busiest_n <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>monthly_total<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:,}</span><span class="ss">"</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>quietest <span class="op">=</span> monthly_total.idxmin()</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>quietest_n <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>monthly_total<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:,}</span><span class="ss">"</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Find months with highest and lowest cat percentages</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>share_hi_month <span class="op">=</span> cat_share.idxmax()</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>share_hi <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>cat_share<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss">"</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>share_lo_month <span class="op">=</span> cat_share.idxmin()</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>share_lo <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>cat_share<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.1f}</span><span class="ss">"</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Wording that depends on the outcome of the test</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> p_value <span class="op">&gt;=</span> <span class="fl">0.05</span>:</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    finding <span class="op">=</span> <span class="st">"""In other words, we did not find evidence that the mix of </span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="st">    cats and dogs changes from month to month."""</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    spread_note <span class="op">=</span> <span class="st">"""That spread is within what chance variation could </span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="st">    plausibly produce in a sample of this size."""</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    implication <span class="op">=</span> <span class="st">"""for registries, shelters, and veterinarians, this means </span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="st">    our data do not support planning around species-specific seasons. </span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="st">    The swing in overall volume is a more concrete planning target, </span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="st">    and, as the introduction anticipated, a null result is still a useful </span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="st">    answer: the calendar alone does not tell us whether to expect more </span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="st">    cats or more dogs."""</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    finding <span class="op">=</span> <span class="st">"""In other words, we found evidence that the mix of cats </span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="st">    and dogs changes from month to month, which supports the idea that </span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="st">    cats and dogs have their seasons."""</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    spread_note <span class="op">=</span> <span class="st">"""A spread this wide is unlikely to be explained by </span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="st">    chance alone."""</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    implication <span class="op">=</span> <span class="st">"""for registries, shelters, and veterinarians, this </span></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="st">    suggests that planning around species-specific seasons may pay off, </span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a><span class="st">    for example by timing adoption events, staffing, and supplies to the </span></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a><span class="st">    months when one species is in higher demand."""</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>finding, spread_note, implication <span class="op">=</span> [</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    s.replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">" "</span>) <span class="cf">for</span> s <span class="kw">in</span> (finding, spread_note, implication)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We set out to learn whether the choice between a cat and a dog is influenced by the time of year, using calendar month as a proxy for season. Our chi-square test of independence produced a test statistic of 14.2179 with 11 degrees of freedom and a p-value of 0.2212. In other words, we did not find evidence that the mix of cats and dogs changes from month to month.</p>
 <p><a href="#fig-adoptions-by-month" class="quarto-xref">Figure&nbsp;1</a> and <a href="#tbl-adoptions-by-month" class="quarto-xref">Table&nbsp;3</a> show why it is important to separate two ideas. Cat and dog licenses rise and fall together over the year. In our sample, 12 Dec is the busiest month with 540 licenses, and 03 Mar is the quietest with 292. That shared swing in overall volume is not what the chi-square test examines. The test asks whether the cat share of each month’s licenses shifts, and in our sample that share ranges from 27.4% in 03 Mar to 36.3% in 01 Jan.&nbsp;That spread is within what chance variation could plausibly produce in a sample of this size.</p>
